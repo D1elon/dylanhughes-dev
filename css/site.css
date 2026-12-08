@@ -413,15 +413,25 @@ body.home { overflow-x: clip; }
 .more-list { display: grid; gap: clamp(14px, 1.4vw, 24px); margin-top: clamp(28px, 3.4vw, 52px); }
 .more-list > li { display: flex; flex-direction: column; padding: clamp(22px, 2vw, 32px); border: 1px solid var(--rule); border-radius: 12px; background: linear-gradient(var(--band), rgba(16, 18, 22, 0) 70%); }
 .more-body { flex: 1; }
-.more-figure { margin: 0 0 20px; border-radius: 8px; overflow: hidden; aspect-ratio: 860 / 440; }
-.more-figure img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.more-figure { margin: 0 0 20px; }
+.more-figure img { display: block; width: auto; height: min(360px, 90vw); margin-inline: auto; border-radius: 8px; }
 .more-list h4 { font-size: var(--d-s); line-height: 1.1; margin: 14px 0 0; }
 .more-lede { color: var(--ink-mute); font-size: 15px; line-height: 1.55; margin-top: 12px; }
 .more-quote { margin: 18px 0 0; padding-left: 14px; border-left: 2px solid var(--royal); }
 .more-quote p { font-size: 15px; line-height: 1.5; }
 .more-quote cite { display: block; font-style: normal; color: var(--ink-mute); margin-top: 8px; }
 .more-list .spec { margin-top: 24px; }
-@media (min-width: 900px) { .more-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 900px) {
+  .more-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  /* The trophies card runs the full width under the other three, with the photo on the right. */
+  .more-list > li.more-feature { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: 1fr auto; column-gap: clamp(28px, 4vw, 64px); }
+  .more-feature .more-body, .more-feature .spec { grid-column: 1; max-width: 640px; }
+  .more-feature .more-body { grid-row: 1; }
+  .more-feature .spec { grid-row: 2; }
+  .more-feature .more-body { align-self: center; }
+  .more-feature .more-figure { grid-column: 2; grid-row: 1 / 3; margin: 0; }
+  .more-feature .more-figure img { height: 420px; }
+}
 @media (min-width: 1100px) { .home .work #more.station .placard > * { grid-column: 1 / -1; } }
 
 /* Wide desktops: the four skills in one row. Below that they stay two by two. */
