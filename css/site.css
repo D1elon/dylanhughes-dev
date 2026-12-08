@@ -496,7 +496,7 @@ body.home { overflow-x: clip; }
 .case-media img { width: 100%; }
 .case-media.full { padding-bottom: clamp(14px, 5vw, 80px); }
 .case-media.full .case-media-inner { border-radius: 8px; }
-.compare-section, .gallery-section { padding-block: clamp(96px, 12vw, 160px); }
+.compare-section, .gallery-section { padding-block: clamp(88px, 10vw, 140px); }
 .compare { position: relative; }
 .compare-frame { position: relative; overflow: hidden; border-radius: 12px; aspect-ratio: 1600 / 1012; background: var(--raised); --pos: 50%; }
 .compare-frame img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; }
@@ -518,7 +518,11 @@ body.home { overflow-x: clip; }
 .deliverable p:not(.mono) { color: var(--ink-mute); font-size: var(--t-body); line-height: var(--lh-body); max-width: 46ch; }
 .deliverable p + p:not(.mono) { margin-top: 12px; }
 .deliverable .link-out { display: inline-block; margin-top: 18px; color: var(--royal-ink); }
-.case-work { padding-block: clamp(96px, 12vw, 168px); }
+.case-work { padding-block: clamp(88px, 10vw, 140px); }
+/* Two work sections in a row share one gap, not two stacked paddings. */
+.case-work + .case-work { padding-top: 0; }
+.case-lede, .section-note, .deliverable p, .gallery figcaption, .facts dd small { text-wrap: pretty; }
+.deliverable h3 { text-wrap: balance; }
 .case-facts { padding-bottom: clamp(8px, 2vw, 24px); }
 .gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(28px, 3.4vw, 48px) clamp(20px, 3vw, 36px); }
 .gallery figure { display: grid; gap: 16px; align-content: start; }
