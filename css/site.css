@@ -206,7 +206,7 @@ main { counter-reset: station; }
 /* A screenshot with the app's toolbar along its top: cropped from the bottom, so the toolbar stays whole. */
 .placard-media img.crop-top { object-position: 50% 0; }
 .placard-media img.crop-slings { object-position: 50% 62%; }
-.placard-media img.crop-streetborn { object-position: 72% 50%; }
+.placard-media img.crop-streetborn { object-position: 0 50%; }
 @media (hover: hover) { .placard-media:hover img { transform: scale(1.03); } }
 .placard .spec { margin-top: var(--r-block); }
 .placard .actions { margin-top: var(--r-block); gap: 10px 20px; }
