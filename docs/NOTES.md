@@ -3,9 +3,9 @@
 ## Files in detail
 
 - `index.html`: introduction and dot-matrix display, selected work, about, skills, experience, contact
-- `work/deadbounce.html`: Deadbounce case study, with Deadbounce's own logo animation beside its title
+- `work/streetborn.html`: Streetborn Cat Rescue case study (volunteer work)
 - `work/tip-top-pinball.html`: Tip Top Pinball case study, with a before-and-after comparison
-- `work/sonic-slings.html`: Sonic Pinball Slings case study: looping films of the assembly, the box and a turntable (`assets/video/`, WebM first, each playing only while on screen, with a pause button, and held on its poster with reduced motion), renders and drawings on light plates, a list of the six versions, and the two guides (`assets/docs/`)
+- `work/deadbounce.html` and `work/sonic-slings.html`: redirects to their sections on the home page. The Deadbounce case study is coming soon, and the slings are a card in More work. The full pages are in the git history.
 - `404.html`: not-found page, served by GitHub Pages for any missing URL
 - `js/site.js`: navigation, clock, copy-email, comparison slider and all scroll motion. The page's intro is CSS, so it starts with the first paint and doesn't wait for the animation libraries.
 - `js/pixels.js`: the page change into a case study. A short script in each case study's head draws the first frame in CSS, so the hand-over doesn't show. With reduced motion it stays an ordinary link.
