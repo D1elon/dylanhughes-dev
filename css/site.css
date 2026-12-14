@@ -206,6 +206,7 @@ main { counter-reset: station; }
 /* A screenshot with the app's toolbar along its top: cropped from the bottom, so the toolbar stays whole. */
 .placard-media img.crop-top { object-position: 50% 0; }
 .placard-media img.crop-slings { object-position: 50% 62%; }
+.placard-media img.crop-streetborn { object-position: 72% 50%; }
 @media (hover: hover) { .placard-media:hover img { transform: scale(1.03); } }
 .placard .spec { margin-top: var(--r-block); }
 .placard .actions { margin-top: var(--r-block); gap: 10px 20px; }
@@ -365,9 +366,9 @@ body.home { overflow-x: clip; }
   .home .work .station:not(.station-hero) .label-count { margin-left: auto; flex-basis: auto; padding-left: 0; }
   .home .work .station:not(.station-hero) .placard > * { grid-column: 8 / -1; }
   .home .work .station:not(.station-hero) .placard-media { grid-column: 1 / span 6; grid-row: 2 / span 8; align-self: start; margin-bottom: 0; aspect-ratio: 4 / 3; }
-  .home .work #tiptop.station .placard > * { grid-column: 1 / span 5; }
-  .home .work #tiptop.station .placard > .label { grid-column: 1 / -1; }
-  .home .work #tiptop.station .placard-media { grid-column: 7 / -1; }
+  .home .work .station.is-flip .placard > * { grid-column: 1 / span 5; }
+  .home .work .station.is-flip .placard > .label { grid-column: 1 / -1; }
+  .home .work .station.is-flip .placard-media { grid-column: 7 / -1; }
   .home .work #tiptop.station .placard-media img { object-position: 0 0; }
   .home .work .station:not(.station-hero) .placard-title { font-size: clamp(36px, 3.4vw, 60px); }
   .home .work .station:not(.station-hero) .placard-title { margin-top: 4px; }
@@ -415,17 +416,15 @@ body.home { overflow-x: clip; }
 .more-body { flex: 1; }
 .more-figure { margin: 0 0 20px; }
 .more-figure img { display: block; width: auto; height: min(360px, 90vw); margin-inline: auto; border-radius: 8px; }
-.more-figure.is-wide img { width: 100%; height: auto; }
 .more-list h4 { font-size: var(--d-s); line-height: 1.1; margin: 14px 0 0; }
 .more-lede { color: var(--ink-mute); font-size: 15px; line-height: 1.55; margin-top: 12px; }
-.more-body .link-out { display: inline-block; margin-top: 14px; color: var(--royal-ink); }
 .more-quote { margin: 18px 0 0; padding-left: 14px; border-left: 2px solid var(--royal); }
 .more-quote p { font-size: 15px; line-height: 1.5; }
 .more-quote cite { display: block; font-style: normal; color: var(--ink-mute); margin-top: 8px; }
 .more-list .spec { margin-top: 24px; }
 @media (min-width: 900px) {
   .more-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  /* Feature cards (Streetborn, the trophies) run the full width under the other three, with the picture on the right. */
+  /* A feature card (the trophies) runs the full width under the other three, with the picture on the right. */
   .more-list > li.more-feature { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: 1fr auto; column-gap: clamp(28px, 4vw, 64px); }
   .more-feature .more-body, .more-feature .spec { grid-column: 1; max-width: 640px; }
   .more-feature .more-body { grid-row: 1; }
@@ -433,7 +432,6 @@ body.home { overflow-x: clip; }
   .more-feature .more-body { align-self: center; }
   .more-feature .more-figure { grid-column: 2; grid-row: 1 / 3; margin: 0; }
   .more-feature .more-figure img { height: 420px; }
-  .more-feature .more-figure.is-wide img { width: min(480px, 40vw); height: auto; }
 }
 @media (min-width: 1100px) { .home .work #more.station .placard > * { grid-column: 1 / -1; } }
 
@@ -449,9 +447,9 @@ body.home { overflow-x: clip; }
 /* Laptops (1100–1499px): the work's title block takes half the width, so its details aren't cramped. */
 @media (min-width: 1100px) and (max-width: 1499px) {
   .home .work .station:not(.station-hero) .placard > * { grid-column: 7 / -1; }
-  .home .work #tiptop.station .placard > * { grid-column: 1 / span 6; }
+  .home .work .station.is-flip .placard > * { grid-column: 1 / span 6; }
   .home .work .station:not(.station-hero) .placard-media { grid-column: 1 / span 6; }
-  .home .work #tiptop.station .placard-media { grid-column: 7 / -1; }
+  .home .work .station.is-flip .placard-media { grid-column: 7 / -1; }
 }
 
 /* Large monitors: a wider container and a step up in type, the header's with it. */
